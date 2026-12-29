@@ -63,8 +63,8 @@ SITE = [
     ("calculator", "calculator", "When Can I Stop Working? – &amp;together (Demo)", "calculator",
      "See how your money might last through retirement.", False,
      '<link rel="stylesheet" href="../assets/css/calculator.css">'),
-    ("contact", "contact", "Book your 15-minute call – &amp;together (Demo)", "contact",
-     "In 15 minutes, we'll get to know you and check we're the right fit.", False,
+    ("contact", "contact", "Book an introductory call – &amp;together (Demo)", "contact",
+     "In an introductory call, we'll get to know you and check we're the right fit.", False,
      '<style>/* T-158: underline on contact h1 "free" */\n'
      '.page-contact .ct-d2 h1 .ct-free{text-decoration:underline;text-decoration-color:rgba(255,255,255,.85);text-decoration-thickness:.045em;text-underline-offset:.14em;text-decoration-skip-ink:auto}</style>'),
 ]
@@ -142,7 +142,7 @@ def footer(R, HOME, credit=""):
 '''
 
 
-# Demo 5 standard closing band, site-wide: mountain-range image + terracotta orange CTA box ("Book your introductory call")
+# Demo 5A standard closing band, site-wide: mountain-range image with charcoal gradient and terracotta CTA button ("Book an introductory call")
 D5_CTA_BG = ('<div class="d5-foot-cta-bg" aria-hidden="true"><picture>'
              '<source srcset="{R}assets/img/hero-mountains-1920.webp" type="image/webp">'
              '<img src="{R}assets/img/hero-mountains-1920.jpg" alt="" width="1920" height="1452" decoding="async">'
@@ -177,13 +177,12 @@ def cta_band(body, R, slug=""):
         f'<section class="d5-foot-cta" aria-label="Book an introductory call">'
         f'{D5_CTA_BG.replace("{R}", R)}'
         f'<div class="wrap"><div class="d5-foot-cta-box">'
-        f'<p class="d5-foot-cta-eyebrow">Start the conversation</p>'
+        f'<span class="d5-foot-cta-line" aria-hidden="true"></span>'
         f'<h2>{h_text}</h2>'
         f'<p class="d5-foot-cta-sub">{sub_text}</p>'
         f'<div class="d5-foot-cta-acts">'
-        f'<a class="d5-foot-cta-btn" href="{cta_href}">Book your introductory call <span aria-hidden="true">›</span></a>'
+        f'<a class="d5-foot-cta-btn" href="{cta_href}">Book an introductory call <span aria-hidden="true">›</span></a>'
         f'</div>'
-        f'<p class="d5-foot-cta-micro">No jargon · No sales pitch · No obligation</p>'
         f'</div></div></section>'
     )
     if replaced:

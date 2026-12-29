@@ -119,8 +119,8 @@ BEAT_DEFAULT = {"founders": 2, "investing": 5, "advice": 3, "about": 4}
 
 CTA_CLOSE = '''<section class="dark breather"><div class="wrap g"><div class="c-1-9">
 <h2 class="h-56">Ready to build your plan?</h2>
-<p class="lead" style="color:var(--parch)">In 15 minutes, we'll get to know you and check we're the right fit.<br> No jargon, no sales pitch. If it makes sense for you,<br> we'll book a 90-minute deep dive into your finances.</p>
-<div class="ctarow"><a class="btn" href="{{R}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
+<p class="lead" style="color:var(--parch)">In an introductory call, we'll get to know you and check we're the right fit.<br> No jargon, no sales pitch. If it makes sense for you,<br> we'll book a 90-minute deep dive into your finances.</p>
+<div class="ctarow"><a class="btn" href="{{R}}contact/">Book an introductory call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
 </div></div></section>'''
 
 def href(slug): return f'href="{{{{R}}}}{slug}/"'
@@ -183,7 +183,7 @@ for key, name, slug, ids in CATS:
     topic = f'''<section class="hero hero-topic ampband"><span class="amp-mark" aria-hidden="true">&amp;</span><div class="wrap g" style="align-items:center">
 <div class="c-1-13"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{{{R}}}}">Home</a></li><li><a href="{{{{R}}}}insights/">&amp;insights</a></li><li aria-current="page">{e(name)}</li></ol></nav></div>
 <div class="c-1-8"><h1 class="h1-wrap">{e(name)}</h1>
-<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
+<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book an introductory call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
 <div class="c-1-13">{chips(key)}</div>
 </div></section>
 
@@ -194,8 +194,8 @@ for key, name, slug, ids in CATS:
 {CTA_CLOSE}
 '''
     if slug in ("founders-wealth", "investing", "advice-and-fees", "about-together"):
-        # UX fix A2 (Garry 13 Dec 12:49 UK): no first-screen "Book your 15-minute call" button; keep "All &insights"
-        _o = '<div class="ctarow"><a class="btn" href="{{R}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{R}}insights/">All &amp;insights</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>'
+        # UX fix A2 (Garry 13 Dec 12:49 UK): no first-screen "Book an introductory call" button; keep "All &insights"
+        _o = '<div class="ctarow"><a class="btn" href="{{R}}contact/">Book an introductory call <i aria-hidden="true">›</i></a><a class="ulink" href="{{R}}insights/">All &amp;insights</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>'
         assert topic.count(_o) == 1
         topic = topic.replace(_o, '<div class="ctarow"><a class="ulink" href="{{R}}insights/">All &amp;insights</a></div>')
     save_page(PAGES / f"insights-{slug}.html", topic)
@@ -328,8 +328,8 @@ def build_article(pid):
 </div>
 
 <aside class="c-9-13 rail" aria-label="Next steps"><div class="railin">
-<div class="card bordered"><p class="eyebrow">Talk it through with us</p><p class="fs15" style="line-height:24px">Book a 15-minute intro call. A chance to get to know one another.</p>
-<p style="margin-top:20px"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></p></div>
+<div class="card bordered"><p class="eyebrow">Talk it through with us</p><p class="fs15" style="line-height:24px">Book an introductory call. A chance to get to know one another.</p>
+<p style="margin-top:20px"><a class="btn" href="{{{{R}}}}contact/">Book an introductory call <i aria-hidden="true">›</i></a></p></div>
 <ul class="explore"><li><a class="ulink" href="{{{{R}}}}insights/{cslug}/">More on {e(cname)}</a></li><li><a class="ulink" href="{{{{R}}}}insights/">All &amp;insights</a></li><li><a class="ulink" href="{{{{R}}}}faqs/">FAQs</a></li></ul>
 </div></aside>
 </div></section>
@@ -370,7 +370,7 @@ about = f'''<section class="hero"><div class="wrap g" style="align-items:center"
 <div class="c-1-8"><p class="kicker"><span>Built by founders. For founders and leaders.</span></p>
 <h1>Who we're for</h1>
 <p class="lead" style="margin-top:24px;max-width:580px">We specialise in helping <strong>creative entrepreneurs</strong> turn business success into personal financial freedom. Wherever you are on your journey—<strong>scaling up</strong>, <strong>preparing for an exit</strong>, or <strong>post-sale</strong>—we provide a clear financial plan and a confident partnership.</p>
-<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{{{R}}}}our-approach/">Our approach</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
+<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book an introductory call <i aria-hidden="true">›</i></a><a class="ulink" href="{{{{R}}}}our-approach/">Our approach</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
 <div class="c-8-13"><div class="photo mphoto">{ayimg("who-were-for-2", lazy=False)}</div></div>
 </div></section>
 
@@ -396,7 +396,7 @@ about = f'''<section class="hero"><div class="wrap g" style="align-items:center"
 
 <section class="dark breather"><div class="wrap g"><div class="c-1-9">
 <h2 class="h-56">Ready to build your plan?</h2>
-<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
+<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book an introductory call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
 </div></div></section>
 '''
 save_page(PAGES / "about-you.html", about)   # hand-redesigned (motion, Garry 13 Dec 12:17 UK): kept by the guard
