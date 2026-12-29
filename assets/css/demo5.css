@@ -131,10 +131,11 @@ html body main section.d5-foot-cta::before {
     90deg,
     rgba(30, 30, 30, 0.99) 0%,
     rgba(30, 30, 30, 0.98) 28%,
-    rgba(30, 30, 30, 0.91) 40%,
-    rgba(30, 30, 30, 0.75) 52%,
-    rgba(30, 30, 30, 0.40) 65%,
-    rgba(30, 30, 30, 0.08) 80%,
+    rgba(30, 30, 30, 0.93) 40%,
+    rgba(30, 30, 30, 0.85) 50%,
+    rgba(30, 30, 30, 0.72) 57%,
+    rgba(30, 30, 30, 0.30) 65%,
+    rgba(30, 30, 30, 0.00) 74%,
     rgba(30, 30, 30, 0.00) 100%
   );
 }
@@ -298,6 +299,12 @@ html body main section.d5-foot-cta a.d5-foot-cta-btn:focus-visible {
   html body main section.d5-foot-cta a.d5-foot-cta-btn,
   html body main section.d5-foot-cta a.d5-foot-cta-btn:hover {
     transform: none !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  html body main section.d5-foot-cta .d5-foot-cta-bg img {
+    filter: brightness(1.75) saturate(1.10);
   }
 }
 
