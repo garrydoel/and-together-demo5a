@@ -173,6 +173,9 @@ def cta_band(body, R, slug=""):
                 replaced = True
                 trailing = body[b:]
                 body = body[:a].rstrip() + "\n"
+    newsletter = "" if slug == "home" else (
+        f'<a class="d5-foot-cta-newsletter" href="{R}#newsletter">Sign up to our newsletter</a>'
+    )
     cta_html = (
         f'<section class="d5-foot-cta" aria-label="Book an introductory call">'
         f'{D5_CTA_BG.replace("{R}", R)}'
@@ -182,6 +185,7 @@ def cta_band(body, R, slug=""):
         f'<p class="d5-foot-cta-sub">{sub_text}</p>'
         f'<div class="d5-foot-cta-acts">'
         f'<a class="d5-foot-cta-btn" href="{cta_href}">Book an introductory call <span aria-hidden="true">›</span></a>'
+        f'{newsletter}'
         f'</div>'
         f'</div></div></section>'
     )
