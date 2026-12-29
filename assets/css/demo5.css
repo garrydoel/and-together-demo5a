@@ -1153,3 +1153,12 @@ body.page-calculator #main .calc > section.hero a:focus-visible {
     padding-right: 20px;
   }
 }
+
+@media (min-width: 1024px) {
+  html body.page-about-you #main .o5-band .o5-pillar[data-expanded="false"] .o5-spine {
+    justify-content: flex-start;
+  }
+  html body.page-about-you #main .o5-band .o5-pillar[data-expanded="false"] .o5-spine-mid {
+    margin-top: 17px;
+  }
+}
