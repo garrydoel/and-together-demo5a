@@ -254,6 +254,12 @@ SUMMARY_PAGES = [
     "3731-2",
     "personal-wealth-strategy-essential-when-building-a-business",
     "the-limits-of-market-narratives-why-resilient-portfolios-outperform-predictive-str",
+    "insights/videos/how-much-do-you-need-to-retire-comfortably-60k-vs-100k",
+    "insights/videos/you-just-sold-your-company-for-5m-what-happens-next",
+    "insights/videos/the-biggest-money-mistake-i-ever-made-from-a-former-vanguard-manager",
+    "insights/videos/what-business-owners-need-to-know-about-the-uk-state-pension-2027",
+    "insights/videos/are-there-too-few-female-financial-advisors",
+    "insights/videos/former-vanguard-fund-managers-best-money-advice",
 ]
 
 def canonical(outdir):

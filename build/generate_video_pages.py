@@ -194,6 +194,54 @@ def body(v: dict, sp: dict) -> str:
 '''
 
 
+def hub_body(v: dict, sp: dict) -> str:
+    """T-086: same template, with sourced content and no placeholder sections."""
+    out = body(v, sp)
+
+    def replace(old: str, new: str) -> None:
+        nonlocal out
+        if old not in out:
+            raise ValueError(f"Video template changed; could not find: {old[:80]}")
+        out = out.replace(old, new, 1)
+
+    replace('<p class="vp-note"></p>\n', '')
+    if not v["in_short"]:
+        replace('<aside class="answer" aria-label="In short"><p class="eyebrow">In short</p><p></p></aside>', '')
+    if not v["summary"]:
+        replace('<h2>Summary</h2>', '')
+
+    old_chapters = chapters_html(v)
+    if not v["chapters"]:
+        points = v.get("key_points") or []
+        if points:
+            items = []
+            for k in points:
+                start = int(k["start"])
+                items.append(f'<li><a class="ch-t" href="https://www.youtube.com/watch?v={v["id"]}&amp;t={start}s" target="_blank" rel="noopener">'
+                             f'{stamp(start)}</a><span class="ch-n">{esc(k["text"])}</span></li>')
+            new = '<h2>Key points</h2>\n<ul class="vp-chaps">\n' + "\n".join(items) + "\n</ul>"
+        else:
+            new = ''
+        replace(old_chapters, new)
+
+    replace('<section class="rec-q" aria-labelledby="rec-q-h"><p class="eyebrow">Questions</p><h2 id="rec-q-h">Questions answered in this video</h2></section>', '')
+    old_transcript = f'<details class="transcript"><summary>Transcript</summary><p class="transcript__note">{TRANSCRIPT_NOTE}</p></details>'
+    transcript = v.get("transcript") or []
+    if transcript:
+        blocks = "\n".join(
+            f'<div class="transcript__block"><span class="transcript__time">{esc(x["time"])}</span><span>{esc(x["text"])}</span></div>'
+            for x in transcript)
+        new_transcript = ('<details class="transcript"><summary>Transcript</summary>'
+                          '<p class="transcript__note">Automatic captions from YouTube; they may contain errors.</p>\n'
+                          + blocks + '\n</details>')
+    else:
+        new_transcript = ''
+    replace(old_transcript, new_transcript)
+    if not v["disclaimer"]:
+        replace('<section class="important" aria-labelledby="imp-h"><h2 id="imp-h">Important information</h2>\n\n<p>The site-wide risk warning appears in the footer below.</p></section>', '')
+    return out
+
+
 def build_all(page_fn=None) -> list[str]:
     """Render every video page through build.page(); returns the output dirs."""
     if page_fn is None:
@@ -201,12 +249,14 @@ def build_all(page_fn=None) -> list[str]:
         page_fn = build.page
     data = json.loads(DATA.read_text(encoding="utf-8"))
     outs = []
-    for v in data["videos"]:
+    hub = data.get("hub_videos", [])  # T-086: further Insights hub videos
+    hub_ids = {v["id"] for v in hub}
+    for v in data["videos"] + hub:
         sp = data["speakers"][v["speaker"]]
         outdir = f"insights/videos/{v['slug']}"
         extra_head = '<link rel="stylesheet" href="../../../assets/css/video-page.css">\n' + json_ld(v, sp)
         page_fn(f"video-{v['slug']}", outdir, f"{esc(v['title'])} – &amp;together (Demo)", "insights",
-                attr(v["meta_description"]), False, extra_head, BODYCLS, body_html=body(v, sp))
+                attr(v["meta_description"]), False, extra_head, BODYCLS, body_html=hub_body(v, sp) if v["id"] in hub_ids else body(v, sp))
         outs.append(outdir)
     return outs
 
