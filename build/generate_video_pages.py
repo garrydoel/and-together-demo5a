@@ -35,11 +35,11 @@ HUB_CSS = '<link rel="stylesheet" href="{{R}}assets/css/insights-hub.css?v=bd0d2
 JUMPBAR = """<div class="ih-jumpbar" role="region" aria-label="Jump to section">
   <div class="ih-wrap ih-jumpbar__inner">
     <ul class="ih-jumpbar__links">
-      <li><a class="ih-jump-link" href="{{R}}insights/#latest-videos" aria-current="page">Latest videos</a></li>
-      <li><a class="ih-jump-link" href="{{R}}insights/#founders-wealth">Founders’ wealth (3)</a></li>
-      <li><a class="ih-jump-link" href="{{R}}insights/#investing">Investing (14)</a></li>
-      <li><a class="ih-jump-link" href="{{R}}insights/#advice-and-fees">Advice, planning and fees (6)</a></li>
-      <li><a class="ih-jump-link" href="{{R}}insights/#about-together">Press and podcasts (4)</a></li>
+      <li><a class="ih-jump-link" href="{{R}}insights/#latest-youtube" aria-current="page">Latest videos</a></li>
+      <li><a class="ih-jump-link" href="{{R}}insights/founders-wealth/">Founders’ wealth (3)</a></li>
+      <li><a class="ih-jump-link" href="{{R}}insights/investing/">Investing (14)</a></li>
+      <li><a class="ih-jump-link" href="{{R}}insights/advice-and-fees/">Advice, planning and fees (6)</a></li>
+      <li><a class="ih-jump-link" href="{{R}}insights/about-together/">Press and podcasts (4)</a></li>
     </ul>
     <a class="ih-yt-sub " href="https://www.youtube.com/channel/UCAUTKZsg0JtKXKmi6v2hUxQ" target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube (opens in a new tab)"><svg viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4.5" fill="#fff"/><path class="ih-yt-tri" d="M9.6 12.1V4.9L16 8.5z"/></svg><span>Subscribe on YouTube</span> <i aria-hidden="true">›</i></a>
   </div>
