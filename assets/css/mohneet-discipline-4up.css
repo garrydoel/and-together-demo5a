@@ -32,3 +32,10 @@
   body.page-mohneet-dhir #story .fx .fx-sub{font-size:13px;line-height:1.4;margin-bottom:8px;min-height:2.8em}
   body.page-mohneet-dhir #story .fx .fx-body{font-size:13.5px;line-height:1.5}
 }
+
+@media (min-width:761px){
+  body.page-mohneet-dhir #story .fx .fx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  body.page-mohneet-dhir #story .fx .fx-grid{grid-template-columns:minmax(0,1fr)}
+}
