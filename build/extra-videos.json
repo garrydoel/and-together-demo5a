@@ -1,4 +1,22 @@
 [
- ["insights-videos", "insights/videos", "Videos – &amp;insights – &amp;together (Demo)", "insights", "Every &amp;insights video in one place.", false, "<link rel=\"stylesheet\" href=\"../../assets/css/youtube-strip.css\">\n<link rel=\"stylesheet\" href=\"../../assets/css/youtube-16x9.css\">\n<link rel=\"stylesheet\" href=\"../../assets/css/videos-yt-4x2.css\">\n<script src=\"../../assets/js/videos-yt-4x2.js\" defer></script>", "t-hub"],
- ["video-real-value", "insights/videos/the-real-value-of-financial-advice", "The Real Value of Financial Advice – Video – &amp;together (Demo)", "insights", "Matt Abouzeid explains that the real value of financial advice is not just about building more wealth.", false, "", "t-article t-video"]
+ [
+  "insights-videos",
+  "insights/videos",
+  "Videos – &amp;insights – &amp;together (Demo)",
+  "insights",
+  "Every &amp;insights video in one place.",
+  false,
+  "<link rel=\"stylesheet\" href=\"../../assets/css/youtube-strip.css\">\n<link rel=\"stylesheet\" href=\"../../assets/css/youtube-16x9.css\">\n<link rel=\"stylesheet\" href=\"../../assets/css/videos-yt-4x2.css\">\n<script src=\"../../assets/js/videos-yt-4x2.js\" defer></script>",
+  "t-hub"
+ ],
+ [
+  "video-real-value",
+  "insights/videos/the-real-value-of-financial-advice",
+  "The Real Value of Financial Advice – Video – &amp;together (Demo)",
+  "insights",
+  "Matt Abouzeid explains that the real value of financial advice is not just about building more wealth.",
+  false,
+  "\n<script type=\"application/ld+json\">\n{\n \"@context\": \"https://schema.org\",\n \"@type\": \"VideoObject\",\n \"name\": \"The Real Value of Financial Advice\",\n \"description\": \"Matt Abouzeid explains that the real value of financial advice is not just about building more wealth. While founders are building a business, it means creating security and options outside it; after a sale, it means having the clarity and confidence to live the life they want without worrying about running out.\",\n \"thumbnailUrl\": [\n  \"https://garrydoel.github.io/and-together-demo5a/assets/img/video/viIbqA6TsxY.jpg\"\n ],\n \"uploadDate\": \"2026-06-15\",\n \"embedUrl\": \"https://www.youtube-nocookie.com/embed/viIbqA6TsxY\",\n \"url\": \"https://garrydoel.github.io/and-together-demo5a/insights/videos/the-real-value-of-financial-advice/\"\n}\n</script>",
+  "t-article t-video"
+ ]
 ]

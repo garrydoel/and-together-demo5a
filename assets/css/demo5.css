@@ -1162,3 +1162,24 @@ body.page-calculator #main .calc > section.hero a:focus-visible {
     margin-top: 17px;
   }
 }
+
+/* T-086: Insights cards link to each item's summary page */
+.t086-card{display:flex;flex-direction:column;min-width:0}
+button.d4-yt-card.t086-pop{width:100%;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.d4-yt-card.t086-pop:focus-visible{outline:2px solid var(--d5-focus,#727337);outline-offset:3px;border-radius:6px}
+a.t086-read{align-self:flex-start;display:inline-block;margin-top:8px;font-family:var(--sans,'Inter',sans-serif);font-size:14px;font-weight:600;line-height:1.4;color:var(--d5-olive-dark,#55562a);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;position:relative;z-index:2}
+a.t086-read:hover{text-decoration-thickness:2px}
+a.t086-read:focus-visible{outline:2px solid var(--d5-focus,#727337);outline-offset:3px}
+.yt-card .yt-txt a.t086-read{display:block;margin-top:6px}
+a.t086-title{color:inherit;text-decoration:none}
+a.t086-title:hover{text-decoration:underline;text-underline-offset:3px}
+a.t086-title:focus-visible{outline:2px solid var(--d5-focus,#727337);outline-offset:3px}
+a.t086-cover{display:block;color:inherit;text-decoration:none}
+/* T-086: summary-page rail CTA, same button as the footer CTA */
+.t086-rail-cta{display:flex}
+.rail .t086-rail-cta a.d5-foot-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;margin:0;padding:15px 20px;border:0;border-radius:3px;background:#B05E38;color:#FFFFFF;font-family:var(--sans,'Inter',sans-serif);font-size:16px;font-weight:600;line-height:1.35;text-align:center;text-decoration:none;box-shadow:none;white-space:normal;transition:background-color .18s ease}
+.rail .t086-rail-cta a.d5-foot-cta-btn:hover{background:#8E4C2C;color:#FFFFFF;transform:none}
+.rail .t086-rail-cta a.d5-foot-cta-btn:focus-visible{outline:2px solid #1E1E1E;outline-offset:3px;box-shadow:0 0 0 3px #FFFFFF}
+/* T-086: PDF guide links on guide summary pages */
+.t086-pdf{margin:0 0 4px;padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.t086-pdf a{display:inline-block;margin:4px 16px 4px 0}

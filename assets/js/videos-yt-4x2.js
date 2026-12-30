@@ -8,7 +8,18 @@
   if (!btns.length) return;
   var modal = null, lastFocus = null, prevOverflow = '';
 
-  function ensureModal() {
+      /* T-086: keep Tab focus inside the open video pop-up */
+    function trapFocus(e) {
+      if (e.key !== 'Tab' || !modal || modal.hidden) return;
+      var f = Array.prototype.slice.call(modal.querySelectorAll('a[href], button:not([disabled]), iframe:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'));
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+
+    function ensureModal() {
     if (modal) return modal;
     modal = document.createElement('div');
     modal.className = 'yt-modal';
@@ -19,7 +30,7 @@
     document.body.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     modal.querySelector('.yt-modal-close').addEventListener('click', closeModal);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); trapFocus(e); });
     return modal;
   }
 
@@ -33,6 +44,7 @@
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.setAttribute('tabindex', '-1'); /* T-086: Esc keeps working; Tab stays on the Close button */
     box.appendChild(f);
     m.setAttribute('aria-label', title);
     m.querySelector('.yt-modal-cap').textContent = title;

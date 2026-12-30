@@ -214,6 +214,61 @@ def calculator_full_width_bands(body):
     rest = rest[end + 6:]
     return body[:a] + '</div></div>\n' + cta + '\n<div class="calc">' + disclaimer + '</div>' + rest
 
+
+# T-086: self-referencing canonical on every summary page (its own Demo 5A URL), and sitemap.xml listing them.
+DEMO_BASE = "https://garrydoel.github.io/and-together-demo5a/"
+SUMMARY_PAGES = [
+    "insights/videos/everything-i-learned-from-15-years-at-vanguard",
+    "insights/videos/im-57-with-1-million-can-i-retire-and-spend-60000-year",
+    "insights/videos/retirement-savings-before-april-2027",
+    "insights/videos/the-7-step-exit-plan-every-founder-needs",
+    "insights/videos/uk-government-bonds-gilts-for-savings",
+    "insights/videos/60-with-900k-how-id-invest-it",
+    "insights/videos/im-50-with-1-million-how-should-i-invest-it",
+    "insights/videos/is-vanguards-new-fund-risky-for-retirees",
+    "insights/videos/the-real-value-of-financial-advice",
+    "together-investment-principles-what-makes-our-investing-approach-different",
+    "3708-2",
+    "together-investment-principles-2-why-trading-on-market-noise-quietly-erodes-returns",
+    "together-investment-principles-3-why-we-dont-pick-stocks-the-case-for-a-strategic-approach",
+    "together-investment-principles-4-why-staying-invested-consistently-beats-timing-markets",
+    "the-together-difference",
+    "independent-vs-restricted-financial-advice",
+    "why-fees-matter-more-than-you-think",
+    "why-financial-planning-matters-more-than-investments",
+    "the-real-value-of-financial-advice",
+    "choosing-the-right-financial-partner",
+    "3726-2",
+    "the-real-adviser-podcast-from-minute-55",
+    "magnificent-seven-are-index-funds-too-tech-concentrated",
+    "day-in-the-life-of-a-fund-manager-vanguards-mohneet-dhir",
+    "matts-video",
+    "investing-with-together",
+    "how-to-be-a-great-investor",
+    "all-eggs-one-basket",
+    "when-can-i-stop-working-five-decisions-that-could-change-everything",
+    "the-price-of-advice-the-value-of-partnership",
+    "the-cost-of-waiting",
+    "the-power-of-diversification",
+    "why-staying-invested-matters",
+    "3731-2",
+    "personal-wealth-strategy-essential-when-building-a-business",
+    "the-limits-of-market-narratives-why-resilient-portfolios-outperform-predictive-str",
+]
+
+def canonical(outdir):
+    if outdir in SUMMARY_PAGES:
+        return f'\n<link rel="canonical" href="{DEMO_BASE}{outdir}/">'
+    return ""
+
+def write_sitemap():
+    urls = "".join(f"  <url><loc>{DEMO_BASE}{s}/</loc></url>\n" for s in SUMMARY_PAGES)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
+        encoding="utf-8")
+    print("wrote sitemap.xml")
+
+
 def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", body_html=None):
     # body_html (T-174): page body passed in by a generator (build/generate_video_pages.py) instead of build/pages/<slug>.html.
     depth = outdir.count("/") + 1 if outdir else 0
@@ -230,7 +285,7 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", bo
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">{canonical(outdir)}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" type="image/svg+xml" href="{R}assets/img/04-logo-olive.svg">
@@ -302,3 +357,4 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True   # keep build/ free of __pycache__
     import generate_video_pages
     generate_video_pages.build_all(page)
+    write_sitemap()
