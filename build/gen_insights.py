@@ -131,8 +131,8 @@ def card(pid):
             f'<a class="ulink" {href(p["slug"])} aria-label="{ea(ACTION[p["kind"]] + ": " + html.unescape(p["title"]))}">{ACTION[p["kind"]]}</a></div></article>')
 def row(pid):
     p = data[pid]
-    return (f'<article class="arow"><div class="athumb c-1-5">{picture(pid)}</div><div class="abody c-5-13">'
-            f'<p class="eyebrow">{e(p["kicker"])} · {dfmt(p["date"])}</p><h2 class="t">{e(p["title"])}</h2>'
+    return (f'<article class="arow"><div class="athumb c-1-5"><a class="t086-thumb" {href(p["slug"])} aria-label="{ea(html.unescape(p["title"]))}">{picture(pid)}</a></div><div class="abody c-5-13">'
+            f'<p class="eyebrow">{e(p["kicker"])} · {dfmt(p["date"])}</p><h2 class="t"><a class="t086-title" {href(p["slug"])}>{e(p["title"])}</a></h2>'
             f'<p class="fs16">{e(p["opening"])}</p>'
             f'<a class="ulink" {href(p["slug"])} aria-label="{ea(ACTION[p["kind"]] + ": " + html.unescape(p["title"]))}">{ACTION[p["kind"]]}</a></div></article>')
 # Chip labels (Garry 13 Dec 15:03 UK: "that is not needed", circling "About &together:" on the chip): the chip reads "Press and podcasts".
