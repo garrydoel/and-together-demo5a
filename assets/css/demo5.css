@@ -1188,7 +1188,7 @@ a.t086-thumb:focus-visible{position:relative;z-index:2;outline:2px solid var(--d
 /* T-086: centred read control on guide and PDF summary page covers, matching the video play button */
 a.t086-guide-read{position:relative;display:block;color:inherit;text-decoration:none;cursor:pointer;border-radius:var(--r)}
 a.t086-guide-read picture{display:block}
-.t086-guide-read__btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.t086-guide-read__btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;box-shadow:0 0 0 1.5px rgba(30,30,30,.6),0 6px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
 .t086-guide-read__btn svg{display:block;width:30px;height:30px}
 a.t086-guide-read:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (hover:hover){a.t086-guide-read:hover .t086-guide-read__btn{transform:translate(-50%,-50%) scale(1.08)}}
