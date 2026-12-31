@@ -1184,3 +1184,55 @@ a.t086-thumb:focus-visible{position:relative;z-index:2;outline:2px solid var(--d
 .vbody h3 a.t086-title,.abody h2 a.t086-title{position:relative;z-index:2;color:inherit;font:inherit;text-decoration:none}
 .vbody h3 a.t086-title:hover,.vbody h3 a.t086-title:focus-visible,.abody h2 a.t086-title:hover,.abody h2 a.t086-title:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .vbody h3 a.t086-title:focus-visible,.abody h2 a.t086-title:focus-visible{outline:2px solid var(--d5-focus,#727337);outline-offset:3px}
+
+/* T-086: centred read control on guide and PDF summary page covers, matching the video play button */
+a.t086-guide-read{position:relative;display:block;color:inherit;text-decoration:none;cursor:pointer;border-radius:var(--r)}
+a.t086-guide-read picture{display:block}
+.t086-guide-read__btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.t086-guide-read__btn svg{display:block;width:30px;height:30px}
+a.t086-guide-read:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media (hover:hover){a.t086-guide-read:hover .t086-guide-read__btn{transform:translate(-50%,-50%) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.t086-guide-read__btn{transition:none}a.t086-guide-read:hover .t086-guide-read__btn{transform:translate(-50%,-50%)}}
+@media (max-width:760px){.t086-guide-read__btn{width:60px;height:60px}}
+
+/* Align collapsed About you card buttons beneath the tallest headline and quote */
+@media (min-width:1024px){
+  html body.page-about-you #main .o5-band .o5-stage{
+    --o5-closed-width:218px;
+    display:grid;
+    grid-template-rows:auto auto auto 1fr;
+    row-gap:0;
+    column-gap:14px;
+  }
+  html body.page-about-you #main .o5-band .o5-stage:has(> .o5-pillar:nth-child(1)[data-expanded="true"]){
+    grid-template-columns:minmax(0,1fr) var(--o5-closed-width) var(--o5-closed-width);
+  }
+  html body.page-about-you #main .o5-band .o5-stage:has(> .o5-pillar:nth-child(2)[data-expanded="true"]){
+    grid-template-columns:var(--o5-closed-width) minmax(0,1fr) var(--o5-closed-width);
+  }
+  html body.page-about-you #main .o5-band .o5-stage:has(> .o5-pillar:nth-child(3)[data-expanded="true"]){
+    grid-template-columns:var(--o5-closed-width) var(--o5-closed-width) minmax(0,1fr);
+  }
+  html body.page-about-you #main .o5-band .o5-stage > .o5-pillar{
+    grid-row:1 / span 4;
+  }
+  html body.page-about-you #main .o5-band .o5-stage > .o5-pillar[data-expanded="false"],
+  html body.page-about-you #main .o5-band .o5-stage > .o5-pillar[data-expanded="false"] > .o5-spine{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:subgrid;
+    grid-row:1 / span 4;
+    row-gap:0;
+    column-gap:0;
+    align-items:start;
+  }
+  html body.page-about-you #main .o5-band .o5-pillar[data-expanded="false"] .o5-spine-top{grid-row:1;align-self:stretch}
+  html body.page-about-you #main .o5-band .o5-pillar[data-expanded="false"] .o5-spine-mid{grid-row:2;align-self:start;justify-self:stretch}
+  html body.page-about-you #main .o5-band .o5-pillar[data-expanded="false"] .o5-spine-bot{grid-row:3;align-self:start;justify-self:stretch}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  html body.page-about-you #main .o5-band .o5-stage{--o5-closed-width:176px}
+}
+@media (min-width:1024px) and (max-width:1139px){
+  html body.page-about-you #main .o5-band .o5-stage{--o5-closed-width:160px}
+}
